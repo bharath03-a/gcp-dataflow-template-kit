@@ -22,6 +22,8 @@ MCP server and CLI tool for creating standardized Dataflow projects from templat
 - MCP server for AI coding assistants (Cursor, Claude, etc.)
 - CLI tool for manual project creation
 - Standardized Dataflow template structure
+- Optional OpenTelemetry traces and metrics from Beam workers
+- Local OpenTelemetry Collector, Prometheus, and provisioned Grafana dashboard
 - GitHub Actions workflow for automated deployment
 
 ## Getting Started
@@ -160,8 +162,8 @@ Set `MCP_SERVER_URL` environment variable to test against a remote server.
 .
 ├── mcp_server/          # MCP server implementation
 ├── cli/                 # CLI tool
-├── template_files/      # Dataflow template files
-├── tests/               # Test script
+├── template_files/      # Dataflow template plus OpenTelemetry/Grafana stack
+├── tests/               # Unit and integration tests
 ├── .github/workflows/   # GitHub Actions workflow
 └── Dockerfile           # Docker configuration
 ```

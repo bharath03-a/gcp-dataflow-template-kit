@@ -22,6 +22,25 @@ python -m dataflow_starter_kit.pipeline --input=1 --runner=DirectRunner
 python -m dataflow_starter_kit.pipeline --input=5 --runner=DirectRunner
 ```
 
+## OpenTelemetry observability
+
+The generated transform emits both native Beam metrics and OpenTelemetry traces and metrics for processed records, rejected records, and processing latency. Export is opt-in so the template still runs without an observability backend.
+
+Start the included OpenTelemetry Collector, Prometheus, and Grafana stack:
+
+```bash
+cd observability
+docker compose up -d
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
+export OTEL_EXPORTER_OTLP_INSECURE=true
+export OTEL_SERVICE_NAME=orders-dataflow
+python -m dataflow_starter_kit.pipeline --input=100 --runner=DirectRunner
+```
+
+Open Grafana at `http://localhost:3000`. The provisioned dashboard reports throughput, p95 element latency, and rejected-record rate. On Dataflow, pass the same environment variables to workers and point the endpoint to a reachable OTLP collector.
+
+No telemetry leaves the process when `OTEL_EXPORTER_OTLP_ENDPOINT` is unset. The application continues to expose Beam counters and distributions through the runner.
+
 ## Docker Build and Test
 
 ### Build the Docker image
@@ -143,5 +162,10 @@ dataflow_starter_kit/
 ├── options/
 │   └── starter_kit_options.py  # Custom pipeline options
 └── utils/
-    └── config.py           # Configuration constants
+    ├── config.py               # Configuration constants
+    └── observability.py        # Optional OTLP traces and metrics
+observability/
+├── docker-compose.yml          # Collector, Prometheus, and Grafana
+├── otel-collector.yaml
+└── grafana/                    # Provisioned dashboard
 ```
