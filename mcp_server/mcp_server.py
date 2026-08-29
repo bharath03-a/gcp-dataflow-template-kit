@@ -8,7 +8,7 @@ Dataflow projects automatically.
 import logging
 import os
 import shutil
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 mcp = FastMCP[Any](name="Dataflow Template MCP", stateless_http=True)
 
 
-class TransportType(str, Enum):
+class TransportType(StrEnum):
     """Supported transport types for the MCP server."""
 
     STDIO = "stdio"
